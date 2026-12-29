@@ -17,9 +17,9 @@ toml = "^0.10.2"
 colores = "^0.1.0"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "*"
-black = "*"
-pylint = "*"
+pytest = { version = ">=9.0.3", python = ">=3.10" }
+black = { version = ">=26.10.1", python = ">=3.10" }
+pylint = { version = ">=4.0.9", python = ">=3.10" }
 coverage = ">=6.1.1,<8.0.0"
 
 [tool.poetry.scripts]
