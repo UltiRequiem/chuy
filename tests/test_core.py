@@ -4,8 +4,8 @@ from unittest.mock import patch
 import pytest
 
 from chuy import exec_commands
+from chuy.core import entry_point, main
 from chuy.exceptions import UndefinedChuyCommand
-from chuy.core import main, entry_point
 
 
 def _create_exc_raising_func(exc):
@@ -32,9 +32,7 @@ def test_entry_point_run_valid_command(
 @patch("chuy.core.get_config")
 @patch("chuy.core.get_config_file")
 @patch("chuy.core.get_commands")
-def test_entry_point_raises_invalid_command_error(
-    mock_get_commands, mock_get_config_file, mock_get_config
-):
+def test_entry_point_raises_invalid_command_error(mock_get_commands, mock_get_config_file, mock_get_config):
     mock_get_config.return_value = {"a": "b"}
     mock_get_commands.return_value = ["c"]
     with pytest.raises(UndefinedChuyCommand):

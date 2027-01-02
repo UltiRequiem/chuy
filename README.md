@@ -1,7 +1,5 @@
 # Chuy
 
-[![PyPi Version](https://img.shields.io/pypi/v/chuy)](https://pypi.org/project/chuy)
-
 Create aliases for long commands and speed up your workflow, inspired by tools like
 [yarn](https://github.com/yarnpkg/berry) and [npm](https://github.com/npm/cli).
 
@@ -16,7 +14,7 @@ package:
 pip install chuy
 ```
 
-To get the lastest version:
+To get the latest version:
 
 ```bash
 pip install git+https://github.com/UltiRequiem/chuy
@@ -24,35 +22,35 @@ pip install git+https://github.com/UltiRequiem/chuy
 
 ## Example Configuration file
 
-Using [`JSON`](./chuy.json) format:
+Using `JSON` format:
 
 ```json
 {
-  "format": "poetry run black .",
-  "lint": "poetry run pylint chuy tests",
-  "tests": "poetry run pytest",
-  "package": "poetry build && poetry publish"
+  "format": "uv run ruff format .",
+  "lint": "uv run ruff check .",
+  "tests": "uv run pytest",
+  "package": "uv build && uv publish"
 }
 ```
 
-Using [`TOML`](./chuy.toml) format:
+Using `TOML` format:
 
 ```toml
 [chuy]
-format = "poetry run black ."
-lint = "poetry run pylint chuy tests"
-tests = "poetry run pytest"
-package = "poetry build && poetry publish"
+format = "uv run ruff format ."
+lint = "uv run ruff check ."
+tests = "uv run pytest"
+package = "uv build && uv publish"
 ```
 
-Using the [`pyproject.toml`](./pyproject.toml) file:
+Using the [`pyproject.toml`](https://github.com/UltiRequiem/chuy/blob/main/pyproject.toml) file:
 
 ```toml
 [tool.chuy]
-format = "poetry run black ."
-lint = "poetry run pylint chuy tests"
-tests = "poetry run pytest"
-package = "poetry build && poetry publish"
+format = "uv run ruff format ."
+lint = "uv run ruff check ."
+tests = "uv run pytest"
+package = "uv build && uv publish"
 ```
 
 The configuration file usually goes in the root of your project,
@@ -66,13 +64,13 @@ follows:
 
 ```bash
 chuy format
- $ poetry run black .
+ $ uv run ruff format .
  ....
 ```
 
 ```bash
 chuy lint
- $ poetry run pylint chuy tests
+ $ uv run ruff check .
  ....
 ```
 
@@ -80,13 +78,13 @@ You can also pass multiple commands:
 
 ```bash
 chuy lint format tests
- $ poetry run pylint chuy tests
+ $ uv run ruff check .
  ....
 
- $ poetry run black .
+ $ uv run ruff format .
  ....
 
- $ poetry run pytest
+ $ uv run pytest
  ....
 ```
 
@@ -107,4 +105,4 @@ When you don't specify a command:
 
 ## License
 
-This project is licensed under the [MIT License](./LICENSE).
+This project is licensed under the [MIT License](https://github.com/UltiRequiem/chuy/blob/main/LICENSE).
