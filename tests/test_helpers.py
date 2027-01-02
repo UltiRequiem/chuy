@@ -10,13 +10,13 @@ from unittest.mock import patch
 import pytest
 import toml
 
-from chuy.exceptions import InvalidChuyConfiguration, EmptyChuyConfiguration
+from chuy.exceptions import EmptyChuyConfiguration, InvalidChuyConfiguration
 from chuy.helpers import (
-    get_config_file,
-    get_config,
-    list_commands,
-    get_commands,
     exec_commands,
+    get_commands,
+    get_config,
+    get_config_file,
+    list_commands,
 )
 
 SAMPLE_CONFIG = {"this": "that"}
@@ -91,9 +91,7 @@ SAMPLE_USER_INPUT = "my_cmd my_cmd2"
 @pytest.mark.parametrize(
     "argv, expected",
     [
-        pytest.param(
-            [SAMPLE_FILEPATH], SAMPLE_USER_INPUT.split(" "), id="no command passed"
-        ),
+        pytest.param([SAMPLE_FILEPATH], SAMPLE_USER_INPUT.split(" "), id="no command passed"),
         pytest.param([SAMPLE_FILEPATH, "cmd1"], ["cmd1"], id="single command passed"),
         pytest.param(
             [SAMPLE_FILEPATH, "cmd1", "cmd2"],

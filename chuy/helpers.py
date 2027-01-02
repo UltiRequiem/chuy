@@ -3,15 +3,15 @@ Core Helpers.
 """
 
 import json
+import pathlib
 import subprocess
 import sys
-import pathlib
 from textwrap import dedent
 
 import toml
-from colores import colorized_print, colorized_input, CYAN, MAGENTA, YELLOW
+from colores import CYAN, MAGENTA, YELLOW, colorized_input, colorized_print
 
-from chuy.exceptions import InvalidChuyConfiguration, EmptyChuyConfiguration
+from chuy.exceptions import EmptyChuyConfiguration, InvalidChuyConfiguration
 
 
 def get_config_file(posible_config_files: list) -> str:
@@ -29,7 +29,7 @@ def get_config(file: str) -> dict:
     """
     config_object = {}
 
-    with open(file=file, mode="r", encoding="utf-8") as configuration:
+    with open(file=file, encoding="utf-8") as configuration:
         try:
             if file.endswith("chuy.json"):
                 config_object = json.load(configuration)

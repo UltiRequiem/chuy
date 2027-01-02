@@ -1,37 +1,45 @@
-[tool.poetry]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
 name = "chuy"
-version = "1.4.0"
-description = "Set alias to long commands and speed up your workflow."
-authors = ["Eliaz Bobadilla <eliaz.bobadilladev@gmail.com>"]
+version = "1.5.0"
+description = "Set aliases for long commands and speed up your workflow."
 readme = "README.md"
-homepage = "https://github.com/UltiRequiem/chuy"
-repository = "https://github.com/UltiRequiem/chuy"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Eliaz Bobadilla", email = "eliaz.bobadilladev@gmail.com" }]
+requires-python = ">=3.10,<4.0"
 keywords = ["commands", "utilities", "cli"]
-include = ["LICENSE"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["colorama>=0.4.4", "toml>=0.10.2", "colores>=0.1.0,<0.2.0"]
 
+[project.urls]
+Homepage = "https://github.com/UltiRequiem/chuy"
+Repository = "https://github.com/UltiRequiem/chuy"
+Issues = "https://github.com/UltiRequiem/chuy/issues"
 
-[tool.poetry.dependencies]
-python = ">=3.9,<4.0"
-colorama = "^0.4.4"
-toml = "^0.10.2"
-colores = "^0.1.0"
+[project.scripts]
+chuy = "chuy:main"
 
-[tool.poetry.group.dev.dependencies]
-pytest = { version = ">=9.0.3", python = ">=3.10" }
-black = { version = ">=26.10.1", python = ">=3.10" }
-pylint = { version = ">=4.0.9", python = ">=3.10" }
-coverage = ">=6.1.1,<8.0.0"
+[dependency-groups]
+dev = ["ruff>=0.17.8", "pytest>=9.0.3"]
 
-[tool.poetry.scripts]
-chuy = 'chuy:main'
+[tool.hatch.build.targets.wheel]
+packages = ["chuy"]
 
 [tool.chuy]
-format = "poetry run black ."
-lint = "poetry run pylint chuy tests"
-tests = "poetry run pytest"
-coverage = "poetry run coverage run -m pytest tests && coverage html"
-package = "poetry build && poetry publish"
+format = "uv run ruff format ."
+lint = "uv run ruff check ."
+package = "uv build"
+tests = "uv run pytest"
 
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
